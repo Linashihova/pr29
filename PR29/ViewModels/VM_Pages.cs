@@ -12,6 +12,7 @@ namespace PR29.ViewModels
         {
             vm_orders = new VM_Orders(shopContext);
             vm_products = new VM_Products(shopContext);
+            MainWindow.init.frame.Navigate(new View.Main(vm_orders));
         }
         public RealyCommand OnClose
         {

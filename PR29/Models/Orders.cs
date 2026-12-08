@@ -113,6 +113,18 @@ namespace PR29.Models
             }
         }
         [Schema.NotMapped]
+        public RealyCommand OnProducts
+        {
+            get
+            {
+                return new RealyCommand(obj => {
+                    ViewModels.VM_Pages vm_pages = MainWindow.init.DataContext as ViewModels.VM_Pages;
+                    vm_pages.vm_products.SelectedOrder = this;
+                    MainWindow.init.frame.Navigate(new View.ProductsPage(vm_pages.vm_products));
+                });
+            }
+        }
+        [Schema.NotMapped]
         public RealyCommand OnDelete
         {
             get
