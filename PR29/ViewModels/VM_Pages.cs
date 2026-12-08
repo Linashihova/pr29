@@ -7,9 +7,11 @@ namespace PR29.ViewModels
     {
         public ShopContext shopContext = new ShopContext();
         public VM_Orders vm_orders;
+        public VM_Products vm_products;
         public VM_Pages()
         {
             vm_orders = new VM_Orders(shopContext);
+            vm_products = new VM_Products(shopContext);
         }
         public RealyCommand OnClose
         {

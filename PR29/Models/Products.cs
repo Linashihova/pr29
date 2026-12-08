@@ -92,5 +92,36 @@ namespace PR29.Models
                 else return "Изменить";
             }
         }
+        [Schema.NotMapped]
+        public RealyCommand OnEdit
+        {
+            get
+            {
+                return new RealyCommand(obj => {
+                    IsEnable = !IsEnable;
+
+                    if (!IsEnable)
+                        (MainWindow.init.DataContext as ViewModels.VM_Pages).shopContext.SaveChanges();
+                });
+            }
+        }
+        [Schema.NotMapped]
+        public RealyCommand OnDelete
+        {
+            get
+            {
+                return new RealyCommand(obj =>
+                {
+                    if (MessageBox.Show("Вы уверены что хотите удалить товар?",
+                        "Предупреждение", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                    {
+                        ViewModels.VM_Pages vm_pages = MainWindow.init.DataContext as ViewModels.VM_Pages;
+                        vm_pages.vm_products.Products.Remove(this);
+                        vm_pages.shopContext.Products.Remove(this);
+                        vm_pages.shopContext.SaveChanges();
+                    }
+                });
+            }
+        }
     }
 }
